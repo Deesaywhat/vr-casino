@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VR Royal Casino - Manual</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+    :root {
+      --gold: #FFD700;
+      --gold-dim: #c9a84c;
+      --bg: #0a0500;
+      --bg2: #140800;
+      --red: #8b0000;
+      --text: #e8d9b5;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(180deg, #1a0000 0%, var(--bg) 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 60px 24px 40px;
+      text-align: center;
+    }
+    header .crown { font-size: 3rem; display: block; margin-bottom: 12px; }
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 4px; margin-bottom: 8px;
+    }
+    header .tagline {
+      color: var(--gold-dim); font-size: 1rem; letter-spacing: 6px;
+      text-transform: uppercase;
+    }
+    header .meta {
+      margin-top: 24px; color: #666; font-size: 0.9rem; line-height: 2;
+    }
+    header .meta span { color: var(--gold-dim); }
+
+    /* NAV */
+    nav {
+      background: var(--bg2); border-bottom: 1px solid rgba(255,215,0,0.2);
+      padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    nav a {
+      color: var(--gold-dim); text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 14px; border: 1px solid rgba(255,215,0,0.3); border-radius: 4px;
+      transition: all 0.2s;
+    }
+    nav a:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+
+    /* MAIN */
+    main { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* SECTIONS */
+    section { margin-bottom: 56px; }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.8rem; color: var(--gold);
+      border-bottom: 1px solid rgba(255,215,0,0.3);
+      padding-bottom: 10px; margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+    h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem; color: var(--gold-dim);
+      margin: 24px 0 10px; letter-spacing: 1px;
+    }
+    p { margin-bottom: 14px; }
+
+    /* CARDS / BOXES */
+    .card {
+      background: rgba(255,215,0,0.04); border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 10px; padding: 24px; margin-bottom: 16px;
+    }
+    .card h3 { margin-top: 0; }
+
+    /* STEPS */
+    ol.steps { counter-reset: step; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    ol.steps li {
+      counter-increment: step; position: relative;
+      padding: 14px 16px 14px 60px;
+      background: rgba(255,215,0,0.04); border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; background: var(--gold); color: #000;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 0.85rem;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%; border-collapse: collapse; margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    th {
+      background: rgba(255,215,0,0.15); color: var(--gold);
+      padding: 10px 14px; text-align: left; letter-spacing: 1px;
+      border-bottom: 2px solid rgba(255,215,0,0.4);
+    }
+    td {
+      padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    tr:hover td { background: rgba(255,215,0,0.04); }
+
+    /* GRID */
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .game-card {
+      background: rgba(255,215,0,0.04); border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 10px; padding: 20px; text-align: center;
+    }
+    .game-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .game-card h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--gold); }
+    .game-card p { font-size: 0.9rem; color: #aaa; margin: 0; }
+
+    /* BADGE */
+    .badge {
+      display: inline-block; background: var(--gold); color: #000;
+      font-size: 0.72rem; font-weight: bold; letter-spacing: 2px;
+      padding: 2px 8px; border-radius: 4px; text-transform: uppercase; margin-left: 8px;
+    }
+    .badge.red { background: var(--red); color: #fff; }
+
+    /* CONTROLS */
+    .control-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .key {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; height: 36px; padding: 0 10px;
+      border: 2px solid var(--gold-dim); border-radius: 6px;
+      color: var(--gold); font-family: monospace; font-size: 0.85rem;
+      background: rgba(255,215,0,0.08); white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,215,0,0.2);
+      padding: 24px; text-align: center; color: #444; font-size: 0.85rem;
+    }
+    footer span { color: var(--gold-dim); }
+
+    /* LEVEL TABLE */
+    .level-bar {
+      height: 8px; background: rgba(255,215,0,0.15); border-radius: 4px;
+      overflow: hidden; margin-top: 4px;
+    }
+    .level-fill { height: 100%; background: linear-gradient(90deg, #FFD700, #FFA500); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="crown">♠</span>
+  <h1>VR Royal Casino</h1>
+  <div class="tagline">Mobile VR Game Manual</div>
+  <div class="meta">
+    <div><span>Created by:</span> Gnana Damarla</div>
+    <div><span>Course:</span> CMPT 461 - Immersive Computing &nbsp;|&nbsp; <span>University:</span> Trinity Western University</div>
+    <div><span>Platform:</span> A-Frame WebVR &nbsp;|&nbsp; <span>Due:</span> April 11, 2026</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#setup">Setup</a>
+  <a href="#controls">Controls</a>
+  <a href="#games">Games</a>
+  <a href="#levels">Levels</a>
+  <a href="#features">Features</a>
+  <a href="#marking">Marking</a>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>🎰 Game Overview</h2>
+    <p>
+      <strong>VR Royal Casino</strong> is an immersive mobile VR casino experience built with A-Frame WebVR.
+      Players explore a richly detailed 3D casino floor and play three classic casino games:
+      <strong>Blackjack</strong>, <strong>Slot Machine</strong>, and <strong>Roulette</strong>.
+      The game is fully gaze-controlled - no hands or controllers required - and supports
+      stereoscopic viewing on any mobile device with a Google Cardboard-style headset.
+    </p>
+    <p>
+      Progress through <strong>two levels</strong> by accumulating score. Level 2 unlocks higher
+      stakes and increased bet multipliers. A persistent scoreboard and chip counter are always visible.
+    </p>
+
+    <div class="game-grid" style="margin-top:24px">
+      <div class="game-card">
+        <div class="icon">🃏</div>
+        <h3>Blackjack</h3>
+        <p>Classic 21 card game. Hit or Stand against the dealer. Blackjack pays 1.5×.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">🎰</div>
+        <h3>Slot Machine</h3>
+        <p>Spin 3 reels. Match symbols for multiplied payouts up to 20×. Partial matches return your bet.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">🎡</div>
+        <h3>Roulette</h3>
+        <p>Pick a number (35×) or an outside bet (2×). The wheel spins and fate decides!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP / INSTALLATION -->
+  <section id="setup">
+    <h2>⚙ Setup & Installation</h2>
+
+    <h3>Option A - Play Online (Recommended)</h3>
+    <div class="card">
+      <ol class="steps">
+        <li>Open your mobile or desktop browser (Chrome recommended)</li>
+        <li>Navigate to the GitHub Pages URL provided in the submission</li>
+        <li>The game loads instantly - no installation required</li>
+        <li>For VR mode: insert your phone into a Google Cardboard headset and tap the VR icon (⊕) in the bottom-right of the A-Frame scene</li>
+      </ol>
+    </div>
+
+    <h3>Option B - Run Locally</h3>
+    <div class="card">
+      <ol class="steps">
+        <li>Download or clone the repository from the submitted GitHub link</li>
+        <li>Navigate into the project folder: <code style="background:#111;padding:2px 8px;border-radius:4px;color:#FFD700">cd vr-casino</code></li>
+        <li>Start a local HTTP server - any of these work:<br>
+          <code style="background:#111;padding:2px 8px;border-radius:4px;color:#FFD700">python3 -m http.server 8080</code><br>
+          or install <em>Live Server</em> in VS Code and click "Go Live"
+        </li>
+        <li>Open <code style="background:#111;padding:2px 8px;border-radius:4px;color:#FFD700">http://localhost:8080</code> in Chrome</li>
+        <li>For mobile VR: connect phone to same Wi-Fi, open <code style="background:#111;padding:2px 8px;border-radius:4px;color:#FFD700">http://YOUR_IP:8080</code></li>
+      </ol>
+    </div>
+
+    <h3>Browser Requirements</h3>
+    <table>
+      <tr><th>Browser</th><th>Desktop</th><th>Mobile VR</th></tr>
+      <tr><td>Chrome 90+</td><td>✅ Full support</td><td>✅ Recommended</td></tr>
+      <tr><td>Firefox</td><td>✅ Full support</td><td>⚠️ Partial</td></tr>
+      <tr><td>Safari</td><td>⚠️ Partial</td><td>⚠️ Limited</td></tr>
+      <tr><td>Edge</td><td>✅ Full support</td><td>✅ Good</td></tr>
+    </table>
+
+    <h3>In-Game Setup Screen</h3>
+    <p>When the game first loads, after the flash screen you will see the <strong>Setup Screen</strong> with the following options:</p>
+    <table>
+      <tr><th>Option</th><th>Values</th><th>Description</th></tr>
+      <tr><td>🎵 Background Music</td><td>ON / OFF</td><td>Toggle ambient casino background music</td></tr>
+      <tr><td>🔊 Sound Effects</td><td>ON / OFF</td><td>Toggle win/lose/card/spin sounds</td></tr>
+      <tr><td>🥽 VR Mode</td><td>ON / OFF</td><td>Enable/disable the A-Frame VR button</td></tr>
+      <tr><td>💰 Starting Chips</td><td>$500 / $1000 / $2000</td><td>Your initial bankroll</td></tr>
+      <tr><td>🎯 Difficulty</td><td>Easy / Medium / Hard</td><td>Sets base bet amount (25 / 50 / 100)</td></tr>
+    </table>
+  </section>
+
+  <!-- CONTROLS -->
+  <section id="controls">
+    <h2>🕹 Controls</h2>
+
+    <h3>Gaze-Based Controls (VR Mode - Primary)</h3>
+    <p>
+      A golden ring cursor is always visible in the centre of your view. 
+      <strong>Look at any interactive button or table for 1.5 seconds</strong> - the cursor grows
+      to indicate it is activating. Release your gaze to confirm. This is the primary
+      control method in stereoscopic VR mode.
+    </p>
+
+    <div class="card">
+      <div class="control-row">
+        <span class="key">👁 Gaze 1.5s</span>
+        <span>Activate any button, table, or menu item</span>
+      </div>
+      <div class="control-row">
+        <span class="key">👁 Look at Menu</span>
+        <span>Open the game selection menu from the centre table</span>
+      </div>
+      <div class="control-row">
+        <span class="key">🗣 Head Tilt</span>
+        <span>Navigate the casino floor by tilting your head (WASD in non-VR)</span>
+      </div>
+    </div>
+
+    <h3>Desktop / Non-VR Controls</h3>
+    <div class="card">
+      <div class="control-row"><span class="key">W A S D</span><span>Move around the casino floor</span></div>
+      <div class="control-row"><span class="key">Mouse drag</span><span>Look around (click + drag)</span></div>
+      <div class="control-row"><span class="key">Click</span><span>Interact with tables, buttons, and menus</span></div>
+      <div class="control-row"><span class="key">Esc</span><span>Exit VR mode</span></div>
+    </div>
+
+    <h3>Mobile Controls</h3>
+    <div class="card">
+      <div class="control-row"><span class="key">Tap</span><span>Interact with on-screen buttons</span></div>
+      <div class="control-row"><span class="key">Gyroscope</span><span>Look around by moving your phone</span></div>
+      <div class="control-row"><span class="key">⊕ button</span><span>Enter stereoscopic VR mode</span></div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games">
+    <h2>🃏 How to Play Each Game</h2>
+
+    <div class="card">
+      <h3>🃏 Blackjack</h3>
+      <p>The goal is to get a hand total closer to 21 than the dealer without going over.</p>
+      <ol class="steps">
+        <li>Walk to (or gaze at) the Blackjack table on the <strong>left side</strong> of the casino</li>
+        <li>Your bet is placed automatically based on difficulty × level</li>
+        <li>You receive 2 cards face-up; dealer gets 1 face-up, 1 face-down</li>
+        <li>Press <strong>Hit</strong> to draw another card, or <strong>Stand</strong> to hold</li>
+        <li>Dealer reveals their hand and draws until reaching 17 or higher</li>
+        <li>Closest to 21 wins! Blackjack (Ace + 10-value card) pays <strong>1.5×</strong></li>
+      </ol>
+      <table style="margin-top:16px">
+        <tr><th>Outcome</th><th>Payout</th></tr>
+        <tr><td>Blackjack (A + face card)</td><td>+1.5× bet</td></tr>
+        <tr><td>Win (closer to 21)</td><td>+1× bet</td></tr>
+        <tr><td>Push (tie)</td><td>Bet returned</td></tr>
+        <tr><td>Bust or Lose</td><td>-1× bet</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🎰 Slot Machine</h3>
+      <p>Spin 3 reels and match symbols to win multiplied payouts.</p>
+      <ol class="steps">
+        <li>Walk to (or gaze at) the Slot Machine in the <strong>centre</strong> of the casino</li>
+        <li>Press <strong>Spin!</strong> - your bet is deducted and the reels spin</li>
+        <li>When reels stop, matching 3 symbols wins; matching 2 adjacent symbols returns your bet</li>
+      </ol>
+      <table style="margin-top:16px">
+        <tr><th>Combination</th><th>Multiplier</th></tr>
+        <tr><td>💎💎💎</td><td>×20</td></tr>
+        <tr><td>7️⃣7️⃣7️⃣</td><td>×15</td></tr>
+        <tr><td>🎰🎰🎰</td><td>×10</td></tr>
+        <tr><td>⭐⭐⭐</td><td>×8</td></tr>
+        <tr><td>🍇🍇🍇</td><td>×5</td></tr>
+        <tr><td>🍊🍊🍊</td><td>×4</td></tr>
+        <tr><td>🍋🍋🍋</td><td>×3</td></tr>
+        <tr><td>🍒🍒🍒</td><td>×2</td></tr>
+        <tr><td>Two adjacent matching</td><td>Bet returned</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🎡 Roulette</h3>
+      <p>Pick a number or category, spin the wheel, and hope the ball lands in your favour.</p>
+      <ol class="steps">
+        <li>Walk to (or gaze at) the Roulette table on the <strong>right side</strong> of the casino</li>
+        <li>Choose a bet: tap a <strong>number (0-36)</strong> on the bet grid for 35× payout, or choose an <strong>outside bet</strong> for 2× payout</li>
+        <li>Press <strong>Spin!</strong> to launch the roulette wheel</li>
+        <li>The winning number is displayed when the wheel stops</li>
+      </ol>
+      <table style="margin-top:16px">
+        <tr><th>Bet Type</th><th>Description</th><th>Payout</th></tr>
+        <tr><td>Single Number</td><td>Exact match (0-36)</td><td>×35</td></tr>
+        <tr><td>Red / Black</td><td>Colour of result</td><td>×2</td></tr>
+        <tr><td>Even / Odd</td><td>Parity of result</td><td>×2</td></tr>
+        <tr><td>Low (1-18)</td><td>Number in lower half</td><td>×2</td></tr>
+        <tr><td>High (19-36)</td><td>Number in upper half</td><td>×2</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="levels">
+    <h2>⭐ Level System</h2>
+    <p>
+      Earn score by winning chips. As your score grows, you advance to higher levels which
+      unlock bigger bets and rewards. The level is always shown in the top-centre HUD.
+    </p>
+
+    <div class="card">
+      <table>
+        <tr><th>Level</th><th>Score Required</th><th>Bet Multiplier</th><th>Perks</th></tr>
+        <tr>
+          <td>⭐ Level 1</td><td>0</td><td>×1</td>
+          <td>All three games available, standard payouts</td>
+        </tr>
+        <tr>
+          <td>⭐⭐ Level 2</td><td>500</td><td>×2</td>
+          <td>Higher base bets, Level Up banner announcement</td>
+        </tr>
+        <tr>
+          <td>⭐⭐⭐ Level 3</td><td>1500</td><td>×3</td>
+          <td>High stakes mode, maximum thrill</td>
+        </tr>
+        <tr>
+          <td>⭐⭐⭐⭐ Level 4</td><td>3500</td><td>×4</td>
+          <td>VIP status, maximum bet amounts</td>
+        </tr>
+        <tr>
+          <td>⭐⭐⭐⭐⭐ Level 5</td><td>8000</td><td>×5</td>
+          <td>Grandmaster - elite status</td>
+        </tr>
+      </table>
+    </div>
+
+    <p>
+      <strong>Rebuy system:</strong> If your chips ever reach $0, you automatically receive
+      a $100 rebuy so you can keep playing.
+    </p>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>✨ Features & Technical Details</h2>
+
+    <div class="game-grid">
+      <div class="game-card">
+        <div class="icon">🥽</div>
+        <h3>Stereoscopic VR</h3>
+        <p>Full Google Cardboard support via A-Frame. Tap the ⊕ button to split screen for headset viewing.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">👁</div>
+        <h3>Gaze Control</h3>
+        <p>Golden ring cursor follows your view. Hold gaze on any element for 1.5s to activate it - no hands needed.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">🎨</div>
+        <h3>Canvas Textures</h3>
+        <p>All textures (floor, walls, tables, machines) are procedurally generated via HTML Canvas - no external image files.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">🔊</div>
+        <h3>Web Audio</h3>
+        <p>All sound effects and background music are synthesised via the Web Audio API - no audio file downloads.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">💥</div>
+        <h3>Collision Detection</h3>
+        <p>A-Frame raycaster handles gaze-based collision detection against all interactive objects in the scene.</p>
+      </div>
+      <div class="game-card">
+        <div class="icon">📊</div>
+        <h3>Live Scoreboard</h3>
+        <p>Chips, Score, and Level are always visible in the top HUD, updating in real time after every game result.</p>
+      </div>
+    </div>
+
+    <h3>3D Environment Details</h3>
+    <div class="card">
+      <p>The casino scene includes: textured floor with gold-lined marble checkerboard, velvet red walls with gold wainscoting, dark ornate ceiling, a chandelier point light, four decorative columns, three game tables (blackjack, roulette, slot machine), a central menu table, wall signage, decorative chip piles, and 60 randomly placed ambient light spheres on the ceiling acting as stars.</p>
+    </div>
+  </section>
+
+  <!-- MARKING SCHEME -->
+  <section id="marking">
+    <h2>📋 Marking Scheme Reference</h2>
+    <table>
+      <tr><th>Requirement</th><th>Points</th><th>Implementation</th></tr>
+      <tr><td>Unique game ideas</td><td>5</td><td>Original VR casino with 3 distinct games: Blackjack, Slots, Roulette</td></tr>
+      <tr><td>Manual</td><td>5</td><td>This styled HTML manual page (manual.html)</td></tr>
+      <tr><td>Flash screen</td><td>10</td><td>Gold animated splash screen with name, course, 5-second display</td></tr>
+      <tr><td>Setup option</td><td>10</td><td>Full setup screen: music, SFX, VR toggle, starting chips, difficulty</td></tr>
+      <tr><td>At least two levels</td><td>10</td><td>5-level system with score thresholds and increasing bet multipliers</td></tr>
+      <tr><td>Sound effects & music</td><td>10</td><td>Web Audio API synthesis - music mutable in setup, SFX per event</td></tr>
+      <tr><td>Scoreboard</td><td>10</td><td>HUD always visible: chips, score, level - updates in real time</td></tr>
+      <tr><td>Gaze / head controls</td><td>10</td><td>A-Frame cursor with fuse (1.5s gaze activation) + raycaster on all interactive objects</td></tr>
+      <tr><td>Stereoscopic view</td><td>5</td><td>A-Frame built-in VR mode, Google Cardboard compatible</td></tr>
+      <tr><td>Own objects with textures</td><td>10</td><td>Canvas-generated textures on floor, walls, ceiling, tables, slot machine, casino sign</td></tr>
+      <tr><td>Collision detection</td><td>5</td><td>A-Frame raycaster for gaze + clickable zone planes on all tables</td></tr>
+      <tr><td>Extra work</td><td>10</td><td>Procedural audio, 5-level progression, rebuy system, animated level-up banner, toast notifications, multi-game casino</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>VR Royal Casino &nbsp;|&nbsp; CMPT 461 Immersive Computing &nbsp;|&nbsp; Trinity Western University</p>
+  <p style="margin-top:6px;font-size:0.8rem">Built with <span>A-Frame WebVR</span> · HTML5 Canvas · Web Audio API · © 2026</p>
+</footer>
+
+</body>
+</html>
